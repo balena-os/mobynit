@@ -17,7 +17,7 @@ RUN --mount=target=. \
 FROM scratch AS final
 COPY --from=gobuild /out/mobynit /
 
-FROM docker:25-dind AS testimage
+FROM docker:28-dind@sha256:2a232a42256f70d78e3cc5d2b5d6b3276710a0de0596c145f627ecfae90282ac AS testimage
 RUN apk add --no-cache bash sudo util-linux
 WORKDIR /src
 VOLUME /var/lib/docker
